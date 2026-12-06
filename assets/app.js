@@ -51,6 +51,7 @@
       el("img", { src: `https://i.ytimg.com/vi/${s.yt}/mqdefault.jpg`, alt: "", loading: "lazy", width: 320, height: 180 }),
       el("span", { className: "song-text" }, [el("strong", { textContent: s.song }), el("span", { textContent: s.artist })]),
     ]);
+    b.querySelector("img").onerror = function () { this.replaceWith(el("span", { className: "song-disc" })); };
     b.setAttribute("aria-label", `Play ${s.song} by ${s.artist}`);
     b.addEventListener("click", () => play(s.yt, `${s.artist} – ${s.song} (Lyrics)`));
     list.append(el("li", {}, [b]));

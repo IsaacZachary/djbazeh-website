@@ -150,6 +150,8 @@ h3 { font-size: 1.35rem; font-weight: 700; letter-spacing: 0; }
   padding: 14px 0; background: none; border: 0; color: var(--cream); text-align: left; cursor: pointer;
 }
 .song img { width: 120px; height: 68px; object-fit: cover; border-radius: 4px; }
+.song-disc { width: 68px; height: 68px; margin-inline: 26px; border-radius: 50%;
+  background: radial-gradient(circle, var(--gold) 0 14%, var(--red) 14% 19%, transparent 19.5%), repeating-radial-gradient(circle, #111 0 2px, #1d1d1d 2px 4px); }
 .song-text strong { display: block; font: 700 1.25rem/1.2 var(--display); }
 .song-text span { color: var(--smoke); font-size: .98rem; }
 .song:hover strong { color: var(--gold); }
@@ -218,6 +220,7 @@ input[type="date"] { color-scheme: dark; }
   .socials { justify-content: start; }
 }
 @media (max-width: 480px) {
+  .song-disc { width: 54px; height: 54px; margin-inline: 21px; }
   form .row { grid-template-columns: 1fr; }
   .song { grid-template-columns: 96px 1fr; }
   .song img { width: 96px; height: 54px; }
