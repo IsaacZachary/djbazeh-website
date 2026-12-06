@@ -57,6 +57,8 @@
   });
 
   // ---------- contact + footer ----------
+  const wa = $("#wa"); wa.href = "https://wa.me/" + D.whatsapp + "?text=" + encodeURIComponent("Hi DJ Bazeh, I'd like to book you for an event.");
+  wa.textContent = "+" + D.whatsapp.replace(/^(\d{3})(\d{3})(\d{3})(\d{3})$/, "$1 $2 $3 $4");
   const mail = $("#mail"); mail.href = "mailto:" + D.email; mail.textContent = D.email;
   const names = { youtube: "YouTube", tiktok: "TikTok", instagram: "Instagram", facebook: "Facebook", hearthis: "HearThis", x: "X" };
   const soc = $("#socials");

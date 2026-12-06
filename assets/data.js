@@ -11,6 +11,7 @@ window.BAZEH = {
     x: "https://x.com/AizoohBazeh",
   },
   email: "aizoohbazeh@gmail.com",
+  whatsapp: "254759325920", // shown as +254 759 325 920
 
   // Newest first. "sleeve" is the cover image in assets/img.
   mixes: [
