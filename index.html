@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DJ Bazeh – Reggae mixes and lyric videos</title>
+  <meta name="description" content="Classic reggae, mixed smooth and sung along. Watch DJ Bazeh's lovers rock and roots mixes and Lyrical Bazeh lyric videos, or book DJ Bazeh for your event.">
+  <meta property="og:title" content="DJ Bazeh – Reggae mixes and lyric videos">
+  <meta property="og:description" content="Classic reggae, mixed smooth and sung along.">
+  <meta property="og:image" content="https://djbazeh.com/assets/img/og.jpg">
+  <meta property="og:url" content="https://djbazeh.com">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#10272a">
+  <link rel="icon" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="#top" aria-label="DJ Bazeh home">
+      <img src="assets/img/logo.png" alt="" width="44" height="44">
+      <span>DJ Bazeh</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#mixes">Mixes</a>
+      <a href="#lyrics">Lyric videos</a>
+      <a href="#about">About</a>
+      <a class="nav-book" href="#book">Book DJ Bazeh</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <img class="hero-bg" src="assets/img/hero.webp" alt="DJ Bazeh at the decks in front of a wall of vinyl and a sound system" fetchpriority="high">
+      <div class="hero-inner">
+        <h1>Classic reggae, mixed smooth and sung along.</h1>
+        <p class="lede">Lovers rock, roots and culture from Kingston to Nairobi. New mixes and lyric videos every week.</p>
+        <div class="hero-actions">
+          <button class="btn btn-gold" data-play="0">Play the latest mix</button>
+          <a class="btn btn-ghost" href="https://www.youtube.com/@DjBazeh?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
+        </div>
+      </div>
+      <button class="record" data-play="0" aria-label="Play the latest mix">
+        <span class="record-disc"><img src="assets/img/logo.png" alt=""></span>
+        <span class="record-caption">
+          <small>On the turntable</small>
+          <strong id="latest-title">Latest mix</strong>
+        </span>
+      </button>
+    </section>
+
+    <section class="crate" id="mixes" aria-labelledby="mixes-h">
+      <div class="wrap">
+        <h2 id="mixes-h">The crate</h2>
+        <p class="section-note">Pull a record. Full mixes play right here while you browse.</p>
+      </div>
+      <div class="sleeves" id="sleeves"></div>
+      <div class="wrap archive">
+        <h3>Older mixes on HearThis</h3>
+        <ul id="archive"></ul>
+      </div>
+    </section>
+
+    <section class="lyrics" id="lyrics" aria-labelledby="lyrics-h">
+      <div class="wrap">
+        <div class="lyrics-head">
+          <h2 id="lyrics-h">Lyrical Bazeh</h2>
+          <p class="section-note">Sing-along lyric videos of the songs that raised us. Tap one to play.</p>
+        </div>
+        <ul class="songlist" id="songlist"></ul>
+        <a class="more" href="https://www.youtube.com/@DjBazeh/videos" target="_blank" rel="noopener">See all videos on YouTube</a>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-h">
+      <img src="assets/img/about.webp" alt="DJ Bazeh seen from behind, looking out over a city at night" loading="lazy">
+      <div class="about-text">
+        <h2 id="about-h">Who's behind the decks</h2>
+        <p>DJ Bazeh is a Kenyan selector who grew up on Gregory Isaacs, Lucky Dube and Dennis Brown playing from every matatu and kibanda. He mixes the classics smooth, with no hard cuts, so a whole hour feels like one long song.</p>
+        <p>Under the name Lyrical Bazeh he also makes lyric videos for the reggae songs people love to sing, with every word timed by hand.</p>
+        <p class="signoff">Face hidden, music first.</p>
+      </div>
+    </section>
+
+    <section class="book" id="book" aria-labelledby="book-h">
+      <img class="book-bg" src="assets/img/beach.webp" alt="" loading="lazy">
+      <div class="wrap book-inner">
+        <div>
+          <h2 id="book-h">Book DJ Bazeh</h2>
+          <p>Weddings, beach parties, lounges, birthdays and corporate nights. Reggae, lovers rock and Kenyan hits, mixed live. Send the details and you'll get a reply within a day.</p>
+          <p class="direct">Or write directly: <a id="mail" href="#"></a></p>
+        </div>
+        <form name="booking" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company">
+          <input type="hidden" name="form-name" value="booking">
+          <p class="hp"><label>Leave this empty <input name="company"></label></p>
+          <label>Your name<input name="name" autocomplete="name" required></label>
+          <label>Phone or WhatsApp<input name="phone" type="tel" autocomplete="tel" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email"></label>
+          <div class="row">
+            <label>Event date<input name="date" type="date"></label>
+            <label>Location<input name="location" placeholder="Town or venue"></label>
+          </div>
+          <label>Type of event
+            <select name="event">
+              <option>Wedding</option><option>Party</option><option>Lounge or club</option><option>Corporate</option><option>Other</option>
+            </select>
+          </label>
+          <label>Anything else<textarea name="message" rows="3" placeholder="Guests, hours, music you love"></textarea></label>
+          <button class="btn btn-gold" type="submit">Send booking request</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <div class="foot-brand"><img src="assets/img/logo.png" alt="" width="56" height="56"><p>DJ Bazeh<br><span>Crafted by Lyrical Bazeh</span></p></div>
+      <ul class="socials" id="socials"></ul>
+      <p class="copy">© <span id="year"></span> DJ Bazeh. Music belongs to its rightful owners.</p>
+    </div>
+  </footer>
+
+  <div class="player" id="player" hidden>
+    <div class="player-frame" id="player-frame"></div>
+    <div class="player-bar">
+      <p id="player-title"></p>
+      <button id="player-close" aria-label="Close player">Close</button>
+    </div>
+  </div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
