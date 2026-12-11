@@ -15,6 +15,7 @@ window.BAZEH = {
 
   // Newest first. "sleeve" is the cover image in assets/img.
   mixes: [
+    { yt: "wzUgxnyj998", title: "Gregory Isaacs – Classics with Lyrics", meta: "13 videos, 44 min", sleeve: "sleeve-gregory.webp" },
     { yt: "3b0EiCUplwo", title: "Richie Spice Best Of Mix", meta: "26 songs, 1 h 38 min", sleeve: "sleeve-richie.webp" },
     { yt: "7m_5kcmQPgM", title: "Lovers Rock Reggae Mix Vol. 1", meta: "18 classics, 1 h 7 min", sleeve: "sleeve-lovers.webp" },
     { yt: "BYTPuUkLtLM", title: "Kenyan Hits Mix 2026", meta: "Vol. 1, 32 min", sleeve: "sleeve-kenyan.webp" },
@@ -31,6 +32,8 @@ window.BAZEH = {
 
   // Lyric videos. Put new ones at the top.
   lyrics: [
+    { yt: "zSEJsYIXK7c", artist: "Skillibeng", song: "General (Lyrics + Meaning)" },
+    { yt: "CtTAYH2ZX5I", artist: "Gregory Isaacs", song: "Better Plant Some Loving" },
     { yt: "yHr38AgGIY0", artist: "Gregory Isaacs", song: "Night Nurse" },
     { yt: "XXxUPgNcMo8", artist: "Glen Washington", song: "Pour Your Sugar on Me" },
     { yt: "l9Nudr40B2M", artist: "Culture", song: "Brother Bob Marley" },
