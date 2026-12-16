@@ -1,7 +1,10 @@
-// Everything on the site that changes week to week lives here.
-// To add a mix or video: copy a line, change the YouTube id and title. That's it.
+// Bazeh Radio – everything that changes week to week lives in this one file.
+// Radio times are Nairobi time (EAT, UTC+3).
 
 window.BAZEH = {
+  channelId: "UCJf714hBqeNKdK4wrQsyqcQ",
+  email: "aizoohbazeh@gmail.com",
+  whatsapp: "254759325920",
   socials: {
     youtube: "https://www.youtube.com/@DjBazeh",
     tiktok: "https://www.tiktok.com/@djbazeh",
@@ -10,15 +13,153 @@ window.BAZEH = {
     hearthis: "https://hearthis.at/6670281f65f95dj-bazeh/",
     x: "https://x.com/AizoohBazeh",
   },
-  email: "aizoohbazeh@gmail.com",
-  whatsapp: "254759325920", // shown as +254 759 325 920
 
-  // Newest first. "sleeve" is the cover image in assets/img.
+  // Mixes, newest first. audio = file in /audio (streams from this site).
+  // No audio? Leave it out and the mix opens on YouTube instead.
+  // tracks = [start second, "Artist – Song"]. peaks = waveform file made by tools/peaks.py.
   mixes: [
-    { yt: "wzUgxnyj998", title: "Gregory Isaacs – Classics with Lyrics", meta: "13 videos, 44 min", sleeve: "sleeve-gregory.webp" },
-    { yt: "3b0EiCUplwo", title: "Richie Spice Best Of Mix", meta: "26 songs, 1 h 38 min", sleeve: "sleeve-richie.webp" },
-    { yt: "7m_5kcmQPgM", title: "Lovers Rock Reggae Mix Vol. 1", meta: "18 classics, 1 h 7 min", sleeve: "sleeve-lovers.webp" },
-    { yt: "BYTPuUkLtLM", title: "Kenyan Hits Mix 2026", meta: "Vol. 1, 32 min", sleeve: "sleeve-kenyan.webp" },
+    {
+      id: "gregory", title: "Gregory Isaacs – Classics with Lyrics", genre: "Lovers rock", added: "2026-12-11",
+      audio: "audio/gregory-isaacs-classics.m4a", yt: "wzUgxnyj998", sleeve: "sleeve-gregory.webp", length: 2654,
+      blurb: "The Cool Ruler from Night Nurse to Better Plant Some Loving, with the medleys in between.",
+      tracks: [
+        [0, "Gregory Isaacs – Night Nurse"],
+        [243, "Gregory Isaacs – I've Got the Bottle"],
+        [511, "Gregory Isaacs – Private Secretary"],
+        [736, "Gregory Isaacs – Love Is Overdue / Border / Love Me with Feeling"],
+        [927, "Gregory Isaacs – Happy Anniversary"],
+        [1103, "Gregory Isaacs – Cool Down the Pace / Monday Morning / Sad to Know"],
+        [1290, "Gregory Isaacs – Forgive Her"],
+        [1508, "Gregory Isaacs – Protection"],
+        [1730, "Gregory Isaacs – Poor Natty"],
+        [1920, "Gregory Isaacs – Ooh What a Feeling / Hang On / Sad to Know"],
+        [2096, "Gregory Isaacs – Love Is Overdue / All I Have Is Love / Mr. Brown"],
+        [2233, "Gregory Isaacs – Tune In / Night Nurse / Soon Forward"],
+        [2406, "Gregory Isaacs – Better Plant Some Loving"],
+      ],
+    },
+    {
+      id: "richie", title: "Richie Spice Best Of Mix", genre: "Roots & culture", added: "2026-12-05",
+      audio: "audio/richie-spice-mix.m4a", yt: "3b0EiCUplwo", sleeve: "sleeve-richie.webp", length: 5864,
+      blurb: "26 Richie Spice songs non-stop, from Brown Skin to Jah Never Let Us Down.",
+      tracks: [
+        [0, "Richie Spice – Brown Skin"], [201.1, "Richie Spice – True Love"], [418.5, "Richie Spice – Groovin My Girl"],
+        [629.5, "Richie Spice – Crying for Love"], [842.6, "Richie Spice – Mind Off Of Me"], [1079.5, "Richie Spice & Alison Hinds – King & Queen"],
+        [1321.4, "Richie Spice – Ano Me Dat"], [1542.7, "Richie Spice – Confirmation"], [1744.6, "Richie Spice – Why"],
+        [1999.4, "Richie Spice – The Plane Land"], [2227.6, "Richie Spice – Earth a Run Red"], [2444.6, "Richie Spice – Youths Dem Cold"],
+        [2664.9, "Richie Spice – Dem Leaders"], [2873.2, "Richie Spice – Black Like Tar"], [3056.4, "Richie Spice – The World Is a Cycle"],
+        [3279.3, "Richie Spice – Street Life"], [3497.5, "Richie Spice – Get Up"], [3758.4, "Richie Spice – Righteous Youths"],
+        [4010.0, "Richie Spice – Yap Yap"], [4225.4, "Richie Spice – Blood Again"], [4443.6, "Richie Spice – Motherland Calling"],
+        [4711.1, "Richie Spice – Mother of Creation"], [4961.0, "Richie Spice – Marijuana"], [5163.1, "Richie Spice – High Grade"],
+        [5381.2, "Richie Spice – Wrap Up a Draw"], [5621.3, "Richie Spice – Jah Never Let Us Down"],
+      ],
+    },
+    {
+      id: "lovers", title: "Lovers Rock Reggae Mix Vol. 1", genre: "Lovers rock", added: "2026-12-04",
+      audio: "audio/lovers-rock-mix.m4a", yt: "7m_5kcmQPgM", sleeve: "sleeve-lovers.webp", length: 3999,
+      blurb: "18 lovers rock classics: Dennis Brown, Janet Kay, Beres Hammond, Glen Washington, Lucky Dube.",
+      tracks: [
+        [0, "Dennis Brown – Love Has Found Its Way"], [255.2, "Sugar Minott – Good Thing Going"], [463.6, "Carroll Thompson – Hopelessly in Love"],
+        [680.7, "Janet Kay – Silly Games"], [878.7, "Gregory Isaacs – Night Nurse"], [1106.3, "Gregory Isaacs – Love Is Overdue"],
+        [1280.5, "Frankie Paul – Sara"], [1457.9, "Freddie McGregor – Push Come to Shove"], [1660.0, "Beres Hammond – Rockaway"],
+        [1881.7, "Beres Hammond – Putting Up Resistance"], [2104.1, "Eric Donaldson – Cherry Oh Baby"], [2272.5, "Glen Washington – If Loving You Is Wrong"],
+        [2480.5, "Glen Washington – Still Going Strong"], [2661.8, "John Holt – Help Me Make It Through the Night"], [2837.2, "Dennis Brown – Here I Come"],
+        [3084.2, "Gregory Isaacs – Rumours"], [3444.1, "Lucky Dube – Remember Me"], [3686.8, "Lucky Dube – It's Not Easy"],
+      ],
+    },
+    {
+      id: "kenyan", title: "Kenyan Hits Mix 2026", genre: "Kenyan hits", added: "2026-11-21",
+      yt: "BYTPuUkLtLM", sleeve: "sleeve-kenyan.webp", length: 1952,
+      blurb: "Ten Kenyan bangers back to back: Kapitani, Toxic Lyrikali, Wakadinali, Buruklyn Boyz.",
+      tracks: [
+        [0, "Kapitani – Safe"], [156, "Toxic Lyrikali, Mauru Gwash & Kapitani – Hongo Ya Karao Vol. II"], [345, "Toxic Lyrikali – Chinje"],
+        [536, "Wakadinali – Blow (Deluxe)"], [799, "Zzero Sufuri ft. Toxic Lyrikali – Otero"], [1014, "Kapitani – Kitemeo"],
+        [1187, "Makamanda – Kininja"], [1371, "Mejja & Toxic Lyrikali – Manifest"], [1543, "Moti The NRG x Unspoken Salaton – 88 Bars"],
+        [1788, "Buruklyn Boyz – Asapa"],
+      ],
+    },
+  ],
+
+  // The radio day. Each show loops its mixes from the start of the slot. Only mixes with audio go on air.
+  shows: [
+    { id: "night", name: "Night Shift Sessions", from: 0, to: 6, mixes: ["lovers", "gregory"], about: "Smooth company for everyone working through the night." },
+    { id: "sunrise", name: "Sunrise Roots", from: 6, to: 10, mixes: ["richie"], about: "Conscious roots to start the day right." },
+    { id: "midday", name: "Midday Selection", from: 10, to: 16, mixes: ["gregory", "richie", "lovers"], about: "A bit of everything from the crate." },
+    { id: "drive", name: "Drive Time", from: 16, to: 20, mixes: ["richie", "gregory"], about: "Roots and culture for the ride home." },
+    { id: "lounge", name: "Lovers Lounge", from: 20, to: 24, mixes: ["lovers", "gregory"], about: "Lights low, lovers rock all evening." },
+  ],
+
+  // Live sessions on YouTube Live. day: 0 Sunday … 5 Friday, 6 Saturday. Nairobi time.
+  live: { name: "Friday Live Session", day: 5, from: 21, to: 23 },
+
+  // Vertical shorts, hosted in /media.
+  reels: [
+    { file: "remember-me-1", title: "Lucky Dube – Remember Me" },
+    { file: "if-loving-you-is-wrong-1", title: "Glen Washington – If Loving You Is Wrong" },
+    { file: "cherry-oh-baby-1", title: "Eric Donaldson – Cherry Oh Baby" },
+    { file: "gregory-hooks-a", title: "5 Gregory Isaacs classics in 44 seconds" },
+    { file: "skillibeng-general-verse", title: "Skillibeng – General, explained" },
+    { file: "better-plant-some-loving-1", title: "Gregory Isaacs – Better Plant Some Loving" },
+    { file: "night-nurse-1", title: "Gregory Isaacs – Night Nurse" },
+    { file: "richie-spice-mix-1", title: "Richie Spice – Brown Skin into True Love" },
+    { file: "lovers-rock-mix-1", title: "Lovers Rock Mix – Beres into Cherry Oh Baby" },
+    { file: "remember-me-2", title: "Remember Me – the verse that breaks hearts" },
+    { file: "if-loving-you-is-wrong-2", title: "If Loving You Is Wrong – the deepest verse" },
+    { file: "cherry-oh-baby-2", title: "Cherry Oh Baby – pure Jamaican joy" },
+    { file: "gregory-hooks-b", title: "Gregory Isaacs deep cuts" },
+    { file: "night-nurse-2", title: "Night Nurse – late-night classic" },
+    { file: "better-plant-some-loving-2", title: "Better Plant Some Loving – let it grow" },
+    { file: "richie-spice-mix-2", title: "Richie Spice – Youths Dem Cold" },
+    { file: "lovers-rock-mix-2", title: "Gregory Isaacs into Lucky Dube" },
+    { file: "remember-me-3", title: "Remember Me – streets of Soweto" },
+    { file: "if-loving-you-is-wrong-3", title: "If Loving You Is Wrong – how it ends" },
+    { file: "cherry-oh-baby-3", title: "Cherry Oh Baby – sing it one more time" },
+    { file: "night-nurse-3", title: "Night Nurse – the Cool Ruler" },
+    { file: "better-plant-some-loving-3", title: "Better Plant Some Loving – the Cool Ruler" },
+    { file: "richie-spice-mix-3", title: "Richie Spice – Jah Never Let Us Down" },
+    { file: "lovers-rock-mix-3", title: "Lovers Rock Mix – the finale" },
+    { file: "skillibeng-general-full", title: "Skillibeng – General, full song" },
+  ],
+
+  // Lyric videos (play from YouTube so every view counts on the channel). Newest first.
+  lyrics: [
+    { yt: "X72mhtlDm3Q", artist: "Eric Donaldson", song: "Cherry Oh Baby", tag: "Lovers rock" },
+    { yt: "Ns_lr_07YRM", artist: "Glen Washington", song: "If Loving You Is Wrong", tag: "Lovers rock" },
+    { yt: "zSEJsYIXK7c", artist: "Skillibeng", song: "General (Lyrics + Meaning)", tag: "Dancehall" },
+    { yt: "CtTAYH2ZX5I", artist: "Gregory Isaacs", song: "Better Plant Some Loving", tag: "Lovers rock" },
+    { yt: "yHr38AgGIY0", artist: "Gregory Isaacs", song: "Night Nurse", tag: "Lovers rock" },
+    { yt: "FuSCHIrO6ik", artist: "The Maytones", song: "Do Good", tag: "Roots" },
+    { yt: "pBoAXu0m3TU", artist: "Shaneil Muir", song: "Gypsy", tag: "Dancehall" },
+    { yt: "jz_G1mXYtFA", artist: "Wayne Wade", song: "I Love You Too Much", tag: "Lovers rock" },
+    { yt: "qlkjFSx7ruU", artist: "Gregory Isaacs", song: "That's What Love Will Do", tag: "Lovers rock" },
+    { yt: "wamrDPOqORI", artist: "Gregory Isaacs", song: "Private Secretary", tag: "Lovers rock" },
+    { yt: "ZDlsFJlZ-Uc", artist: "Eric Donaldson", song: "I Need Someone", tag: "Lovers rock" },
+    { yt: "ZLjvVruvbko", artist: "Gregory Isaacs", song: "Happy Anniversary", tag: "Lovers rock" },
+    { yt: "UCPZ4M7OryU", artist: "Gregory Isaacs", song: "Poor Natty", tag: "Roots" },
+    { yt: "h3dll_rd8BY", artist: "Eric Donaldson", song: "Hush I Say Hush", tag: "Lovers rock" },
+    { yt: "8Nmp8qq11eY", artist: "Chronixx", song: "Ghetto Paradise", tag: "Roots" },
+    { yt: "PernD-VC-8w", artist: "Gregory Isaacs", song: "I've Got the Bottle", tag: "Lovers rock" },
+    { yt: "XXxUPgNcMo8", artist: "Glen Washington", song: "Pour Your Sugar on Me", tag: "Lovers rock" },
+    { yt: "l9Nudr40B2M", artist: "Culture", song: "Brother Bob Marley", tag: "Roots" },
+    { yt: "CVSY5vmfS3A", artist: "Lucky Dube", song: "There's a Lady", tag: "Lovers rock" },
+    { yt: "x1t8bMuNt8o", artist: "Bunny Maloney", song: "I've Been Searching", tag: "Lovers rock" },
+    { yt: "inRoGvDjEC8", artist: "Richie Spice", song: "Dem Leaders", tag: "Roots" },
+    { yt: "O5qGa2Qxv8o", artist: "The Gladiators", song: "Rich Man Poor Man", tag: "Roots" },
+    { yt: "_2xcK4-DNys", artist: "Dennis Brown", song: "How Could I Leave", tag: "Lovers rock" },
+    { yt: "Z6-dC8ZJOgw", artist: "Gramps Morgan", song: "People Like You", tag: "Roots" },
+    { yt: "xsoYzPyk6P8", artist: "Gregory Isaacs", song: "Forgive Her", tag: "Lovers rock" },
+    { yt: "8ZnUt3c3xsk", artist: "Kailash", song: "You Can't Blame the Youth", tag: "Roots" },
+    { yt: "7yuZtoQDBsw", artist: "Gregory Isaacs", song: "Protection", tag: "Lovers rock" },
+    { yt: "m6Bdj165_JU", artist: "Eric Donaldson", song: "Ball of Twine", tag: "Lovers rock" },
+    { yt: "c1o16Haz8LU", artist: "Bob Marley", song: "Roots Natty Roots", tag: "Roots" },
+    { yt: "56XvI03Oz_4", artist: "Burning Spear", song: "We Yaad Out a Babylon", tag: "Roots" },
+    { yt: "AFQRkGGBbfs", artist: "Cocoa Tea", song: "I Am the Roughest", tag: "Roots" },
+    { yt: "xHQflmN8x7M", artist: "Duane Stephenson ft. Lutan Fyah", song: "Empress Sativa", tag: "Roots" },
+    { yt: "Ir9DT3KI6JQ", artist: "Nasio Fontaine", song: "Herb and Loving", tag: "Roots" },
+    { yt: "8_7kMLrSUNI", artist: "Pam Hall", song: "Truly", tag: "Lovers rock" },
+    { yt: "I7g-hBbd54c", artist: "Lionel Richie", song: "Lady", tag: "Lovers rock" },
+    { yt: "kdvSgX3oKac", artist: "Jahmiel", song: "Jah Over Everything", tag: "Dancehall" },
+    { yt: "3MsOJVK8Kws", artist: "Jada Kingdom", song: "One Life", tag: "Dancehall" },
   ],
 
   // Older mixes on HearThis (open in a new tab).
@@ -28,23 +169,5 @@ window.BAZEH = {
     { title: "Reggae to Chill and Meditate Vol. 2", url: "https://hearthis.at/6670281f65f95dj-bazeh/dj-bazeh-best-reggae-mixtape-to-chill-and-meditate-vol-2/" },
     { title: "AfroFeel Good Vibes Vol. 3", url: "https://hearthis.at/6670281f65f95dj-bazeh/afrofeel-good-vibes/" },
     { title: "Tupac Old School Mixtape Vol. 1", url: "https://hearthis.at/6670281f65f95dj-bazeh/dj-bazeh-tupac-oldschool-hiphop-mixtape/" },
-  ],
-
-  // Lyric videos. Put new ones at the top.
-  lyrics: [
-    { yt: "zSEJsYIXK7c", artist: "Skillibeng", song: "General (Lyrics + Meaning)" },
-    { yt: "CtTAYH2ZX5I", artist: "Gregory Isaacs", song: "Better Plant Some Loving" },
-    { yt: "yHr38AgGIY0", artist: "Gregory Isaacs", song: "Night Nurse" },
-    { yt: "XXxUPgNcMo8", artist: "Glen Washington", song: "Pour Your Sugar on Me" },
-    { yt: "l9Nudr40B2M", artist: "Culture", song: "Brother Bob Marley" },
-    { yt: "CVSY5vmfS3A", artist: "Lucky Dube", song: "There's a Lady" },
-    { yt: "x1t8bMuNt8o", artist: "Bunny Maloney", song: "I've Been Searching" },
-    { yt: "inRoGvDjEC8", artist: "Richie Spice", song: "Dem Leaders" },
-    { yt: "O5qGa2Qxv8o", artist: "The Gladiators", song: "Rich Man Poor Man" },
-    { yt: "xsoYzPyk6P8", artist: "Gregory Isaacs", song: "Forgive Her" },
-    { yt: "8ZnUt3c3xsk", artist: "Kailash", song: "You Can't Blame the Youth" },
-    { yt: "7yuZtoQDBsw", artist: "Gregory Isaacs", song: "Protection" },
-    { yt: "c1o16Haz8LU", artist: "Bob Marley", song: "Roots Natty Roots" },
-    { yt: "wamrDPOqORI", artist: "Gregory Isaacs", song: "Private Secretary" },
   ],
 };

@@ -1,16 +1,10 @@
-# djbazeh.com
+# Bazeh Radio – djbazeh.com
 
-The DJ Bazeh website: reggae mixes, Lyrical Bazeh lyric videos and bookings.
-Plain HTML, CSS and JavaScript, so there is no build step.
+Static site on Netlify. No build step.
 
-## Update the content
-Everything that changes lives in `assets/data.js`:
-- **New mix:** add a line at the top of `mixes` with the YouTube id, title, length and a sleeve image in `assets/img`.
-- **New lyric video:** add a line at the top of `lyrics` with the YouTube id, artist and song.
+- `assets/data.js` – the only file to edit week to week: mixes, radio schedule, live session, reels, lyric videos.
+- `audio/` – mix audio streamed by the radio and the mix players (AAC 96 kbps, keep each file under 100 MB for GitHub).
+- `assets/peaks/` – waveforms. After adding a mix: `python3 tools/peaks.py audio/<file>.m4a assets/peaks/<id>.json`
+- `media/` – vertical reels, `media/posters/` their cover frames.
 
-Commit and push. Netlify redeploys in under a minute.
-
-## Hosting
-- Netlify, publish directory `.` (set in `netlify.toml`).
-- Booking requests arrive in Netlify under **Forms → booking**. Turn on email notifications there.
-- Domain: add `djbazeh.com` under **Domain management**, then point the DNS at Netlify.
+Add a mix: put the .m4a in `audio/`, make its waveform, add an entry to `mixes` in data.js, then add its id to any show in `shows` to put it on air.

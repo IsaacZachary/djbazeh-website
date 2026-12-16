@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DJ Bazeh – Reggae mixes and lyric videos</title>
-  <meta name="description" content="Classic reggae, mixed smooth and sung along. Watch DJ Bazeh's lovers rock and roots mixes and Lyrical Bazeh lyric videos, or book DJ Bazeh for your event.">
-  <meta property="og:title" content="DJ Bazeh – Reggae mixes and lyric videos">
-  <meta property="og:description" content="Classic reggae, mixed smooth and sung along.">
+  <title>Bazeh Radio – DJ Bazeh reggae radio, mixes and lyric videos</title>
+  <meta name="description" content="Tune in to Bazeh Radio: lovers rock and roots reggae on air all day, full DJ Bazeh mixes to stream, shorts, Lyrical Bazeh lyric videos and Friday live sessions.">
+  <meta property="og:title" content="Bazeh Radio – reggae on air all day">
+  <meta property="og:description" content="Lovers rock and roots on air all day. Stream DJ Bazeh mixes, watch lyric videos, join the Friday live session.">
   <meta property="og:image" content="https://djbazeh.com/assets/img/og.jpg">
   <meta property="og:url" content="https://djbazeh.com">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#10272a">
+  <meta name="theme-color" content="#0a1a1c">
   <link rel="icon" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,58 +21,126 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="top">
-    <a class="brand" href="#top" aria-label="DJ Bazeh home">
-      <img src="assets/img/logo.png" alt="" width="44" height="44">
-      <span>DJ Bazeh</span>
+    <a class="brand" href="#radio" aria-label="Bazeh Radio home">
+      <img src="assets/img/logo.png" alt="" width="40" height="40">
+      <span>Bazeh Radio</span>
     </a>
     <nav aria-label="Main">
+      <a href="#radio">Radio</a>
       <a href="#mixes">Mixes</a>
+      <a href="#reels">Reels</a>
       <a href="#lyrics">Lyric videos</a>
-      <a href="#about">About</a>
+      <a href="#live">Live</a>
       <a class="nav-book" href="#book">Book DJ Bazeh</a>
     </nav>
   </header>
 
   <main id="main">
-    <section class="hero" id="top">
-      <img class="hero-bg" src="assets/img/hero.webp" alt="DJ Bazeh at the decks in front of a wall of vinyl and a sound system" fetchpriority="high">
-      <div class="hero-inner">
-        <h1>Classic reggae, mixed smooth and sung along.</h1>
-        <p class="lede">Lovers rock, roots and culture from Kingston to Nairobi. New mixes and lyric videos every week.</p>
-        <div class="hero-actions">
-          <button class="btn btn-gold" data-play="0">Play the latest mix</button>
-          <a class="btn btn-ghost" href="https://www.youtube.com/@DjBazeh?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
+    <!-- ============ THE STATION ============ -->
+    <section class="station" id="radio" aria-labelledby="show-name">
+      <img class="station-bg" src="assets/img/hero.webp" alt="" fetchpriority="high">
+      <div class="station-inner">
+        <div class="onair">
+          <p class="onair-tag"><span class="dot" aria-hidden="true"></span> On air now <span id="show-time"></span></p>
+          <h1 id="show-name">Bazeh Radio</h1>
+          <p class="show-about" id="show-about">Reggae on air all day, mixed by DJ Bazeh.</p>
+
+          <div class="nowplaying" aria-live="polite">
+            <small>Now playing</small>
+            <strong id="np-song">Tune in to hear</strong>
+            <span id="np-artist"></span>
+            <span class="np-from" id="np-from"></span>
+          </div>
+
+          <div class="station-actions">
+            <button class="btn btn-gold btn-tune" id="tune" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <span>Tune in</span>
+            </button>
+            <a class="btn btn-ghost" id="request" href="#" target="_blank" rel="noopener">Request a song</a>
+          </div>
+        </div>
+
+        <div class="deck" aria-hidden="true">
+          <canvas id="viz" width="640" height="640"></canvas>
+          <div class="deck-disc" id="deck-disc">
+            <img id="deck-sleeve" src="assets/img/sleeve-lovers.webp" alt="">
+          </div>
         </div>
       </div>
-      <button class="record" data-play="0" aria-label="Play the latest mix">
-        <span class="record-disc"><img src="assets/img/logo.png" alt=""></span>
-        <span class="record-caption">
-          <small>On the turntable</small>
-          <strong id="latest-title">Latest mix</strong>
-        </span>
-      </button>
+
+      <!-- the dial: today's shows along a tuner band, needle at the current time -->
+      <div class="dial-wrap">
+        <div class="dial" id="dial" role="list" aria-label="Today's shows, Nairobi time"></div>
+        <div class="dial-scale" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+        <p class="dial-note" id="dial-note">All times Nairobi (EAT).</p>
+      </div>
     </section>
 
-    <section class="crate" id="mixes" aria-labelledby="mixes-h">
+    <section class="upnext wrap" aria-labelledby="upnext-h">
+      <h2 id="upnext-h" class="h-small">Coming up on the radio</h2>
+      <ol id="upnext-list"></ol>
+    </section>
+
+    <!-- ============ STREAM THE MIXES ============ -->
+    <section class="mixes" id="mixes" aria-labelledby="mixes-h">
       <div class="wrap">
-        <h2 id="mixes-h">The crate</h2>
-        <p class="section-note">Pull a record. Full mixes play right here while you browse.</p>
-      </div>
-      <div class="sleeves" id="sleeves"></div>
-      <div class="wrap archive">
-        <h3>Older mixes on HearThis</h3>
-        <ul id="archive"></ul>
+        <div class="sect-head">
+          <h2 id="mixes-h">Stream the mixes</h2>
+          <p class="section-note">Full DJ Bazeh mixes, playing right here. Tap the waveform to jump anywhere, or pick a song from the tracklist.</p>
+        </div>
+        <ul class="mixlist" id="mixlist"></ul>
+        <div class="archive">
+          <h3>More mixes on HearThis</h3>
+          <ul id="archive"></ul>
+        </div>
       </div>
     </section>
 
+    <!-- ============ REELS ============ -->
+    <section class="reels" id="reels" aria-labelledby="reels-h">
+      <div class="wrap sect-head">
+        <h2 id="reels-h">Reels</h2>
+        <p class="section-note">The hooks everyone is singing. Tap a reel for sound.</p>
+      </div>
+      <div class="reel-row" id="reel-row"></div>
+    </section>
+
+    <!-- ============ LYRIC VIDEOS ============ -->
     <section class="lyrics" id="lyrics" aria-labelledby="lyrics-h">
       <div class="wrap">
-        <div class="lyrics-head">
+        <div class="sect-head">
           <h2 id="lyrics-h">Lyrical Bazeh</h2>
-          <p class="section-note">Sing-along lyric videos of the songs that raised us. Tap one to play.</p>
+          <p class="section-note">Sing-along lyric videos, every word timed by hand.</p>
+        </div>
+        <div class="lyric-tools">
+          <div class="chips" id="chips" role="group" aria-label="Filter by style"></div>
+          <label class="search"><span class="sr">Search songs</span><input id="lyric-search" type="search" placeholder="Search a song or artist"></label>
         </div>
         <ul class="songlist" id="songlist"></ul>
-        <a class="more" href="https://www.youtube.com/@DjBazeh/videos" target="_blank" rel="noopener">See all videos on YouTube</a>
+        <p class="empty" id="lyric-empty" hidden>No lyric video for that yet. Request it on WhatsApp and it could be next.</p>
+        <a class="more" href="https://www.youtube.com/@DjBazeh?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube for a new one every week</a>
+      </div>
+    </section>
+
+    <!-- ============ LIVE ============ -->
+    <section class="live" id="live" aria-labelledby="live-h">
+      <div class="wrap live-inner">
+        <div>
+          <p class="live-state" id="live-state">Next live session</p>
+          <h2 id="live-h">Friday Live Session</h2>
+          <p id="live-when" class="live-when"></p>
+          <p class="live-count" id="live-count" aria-live="off"></p>
+          <p class="section-note">DJ Bazeh mixes live on YouTube, taking requests from the chat. Turn on the bell so you don't miss it.</p>
+          <div class="station-actions">
+            <a class="btn btn-gold" id="live-btn" href="https://www.youtube.com/@DjBazeh/streams" target="_blank" rel="noopener">Set a reminder on YouTube</a>
+            <a class="btn btn-ghost" id="live-cal" href="#" download="bazeh-live.ics">Add to calendar</a>
+          </div>
+        </div>
+        <div class="live-screen" id="live-screen">
+          <img src="assets/img/crowd-vertical.webp" alt="" loading="lazy">
+          <span class="live-badge" id="live-badge">Off air</span>
+        </div>
       </div>
     </section>
 
@@ -81,7 +149,7 @@
       <div class="about-text">
         <h2 id="about-h">Who's behind the decks</h2>
         <p>DJ Bazeh is a Kenyan selector who grew up on Gregory Isaacs, Lucky Dube and Dennis Brown playing from every matatu and kibanda. He mixes the classics smooth, with no hard cuts, so a whole hour feels like one long song.</p>
-        <p>Under the name Lyrical Bazeh he also makes lyric videos for the reggae songs people love to sing, with every word timed by hand.</p>
+        <p>Under the name Lyrical Bazeh he makes lyric videos for the reggae songs people love to sing, with every word timed by hand.</p>
         <p class="signoff">Face hidden, music first.</p>
       </div>
     </section>
@@ -118,20 +186,42 @@
 
   <footer class="foot">
     <div class="wrap foot-inner">
-      <div class="foot-brand"><img src="assets/img/logo.png" alt="" width="56" height="56"><p>DJ Bazeh<br><span>Crafted by Lyrical Bazeh</span></p></div>
+      <div class="foot-brand"><img src="assets/img/logo.png" alt="" width="56" height="56"><p>Bazeh Radio<br><span>By DJ Bazeh &amp; Lyrical Bazeh</span></p></div>
       <ul class="socials" id="socials"></ul>
-      <p class="copy">© <span id="year"></span> DJ Bazeh. Music belongs to its rightful owners.</p>
+      <p class="copy">© <span id="year"></span> DJ Bazeh. Music belongs to its rightful owners; mixes are shared for listening and promotion.</p>
     </div>
   </footer>
 
-  <div class="player" id="player" hidden>
-    <div class="player-frame" id="player-frame"></div>
-    <div class="player-bar">
-      <p id="player-title"></p>
-      <button id="player-close" aria-label="Close player">Close</button>
+  <!-- ============ PLAYER DOCK ============ -->
+  <div class="dock" id="dock" hidden>
+    <div class="dock-progress" id="dock-progress" role="slider" aria-label="Seek" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="dock-fill"></span></div>
+    <div class="dock-inner">
+      <img class="dock-art" id="dock-art" src="assets/img/sleeve-lovers.webp" alt="">
+      <div class="dock-meta">
+        <p class="dock-mode" id="dock-mode"></p>
+        <p class="dock-title" id="dock-title"></p>
+        <p class="dock-sub" id="dock-sub"></p>
+      </div>
+      <div class="dock-ctrls">
+        <button id="dock-prev" type="button" aria-label="Previous song"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+        <button id="dock-play" class="dock-play" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" id="dock-icon"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button>
+        <button id="dock-next" type="button" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></button>
+      </div>
+      <p class="dock-time" id="dock-time"></p>
+      <label class="dock-vol"><span class="sr">Volume</span><input id="dock-vol" type="range" min="0" max="1" step="0.01" value="1"></label>
     </div>
   </div>
 
+  <!-- video screen for lyric videos and the live stream -->
+  <dialog class="screen" id="screen" aria-labelledby="screen-title">
+    <div class="screen-head">
+      <p id="screen-title"></p>
+      <button id="screen-close" type="button">Close</button>
+    </div>
+    <div class="screen-frame" id="screen-frame"></div>
+  </dialog>
+
+  <audio id="audio" preload="none" crossorigin="anonymous"></audio>
   <script src="assets/data.js"></script>
   <script src="assets/app.js"></script>
 </body>
