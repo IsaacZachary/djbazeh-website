@@ -123,6 +123,7 @@ window.BAZEH = {
 
   // Lyric videos (play from YouTube so every view counts on the channel). Newest first.
   lyrics: [
+    { yt: "e3q_7cKS9o0", artist: "Lucky Dube", song: "Remember Me", tag: "Roots" },
     { yt: "X72mhtlDm3Q", artist: "Eric Donaldson", song: "Cherry Oh Baby", tag: "Lovers rock" },
     { yt: "Ns_lr_07YRM", artist: "Glen Washington", song: "If Loving You Is Wrong", tag: "Lovers rock" },
     { yt: "zSEJsYIXK7c", artist: "Skillibeng", song: "General (Lyrics + Meaning)", tag: "Dancehall" },
