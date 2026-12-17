@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/styles.css?v=5">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
       <img src="assets/img/logo.png" alt="" width="40" height="40">
       <span>Bazeh Radio</span>
     </a>
-    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" onclick="var m=document.getElementById('menu'),o=m.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'Close':'Menu'">Menu</button>
     <nav aria-label="Main" id="menu">
       <a href="#radio">Radio</a>
       <a href="#mixes">Mixes</a>
@@ -233,7 +233,7 @@
   </dialog>
 
   <audio id="audio" preload="none" crossorigin="anonymous"></audio>
-  <script src="assets/data.js"></script>
-  <script src="assets/app.js"></script>
+  <script src="assets/data.js?v=5"></script>
+  <script src="assets/app.js?v=5"></script>
 </body>
 </html>

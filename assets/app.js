@@ -409,7 +409,6 @@
 
   // ================= MENU (phones) =================
   const menuBtn = $("#menu-btn"), menu = $("#menu");
-  menuBtn.addEventListener("click", () => { const o = menu.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", String(o)); menuBtn.textContent = o ? "Close" : "Menu"; });
   menu.addEventListener("click", (e) => { if (e.target.tagName === "A" && menu.classList.contains("open")) menuBtn.click(); });
 
   // ================= OFFLINE =================
