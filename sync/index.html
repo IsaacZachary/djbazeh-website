@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lyrical Bazeh Sync</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a studio tool for one DJ, warm and quick to use mid-song.
+   IDEA: a reggae sound-system mixing desk; the TAP pad is the big button on the desk.
+   PICTURE: the lyric sheet itself, the current line lit like a playing track.
+   COLOUR and TYPE: weathered brown ground, Rasta red/gold/green accents; Rye for the title, Nunito for working text.
+   LAYOUT: steps 1-2 on top, the live sheet + TAP pad in the middle, timed output below. */
+:root{color-scheme:light dark;--bg:light-dark(#f3e7d3,#1d140c);--panel:light-dark(#fffaf1,#2a1d12);--ink:light-dark(#2b1a0c,#f6e9d5);--mute:light-dark(#7a6350,#bba58c);--line:light-dark(#e2cfb3,#4a3523);--red:#d7261e;--gold:#f2b705;--green:#1f8a3b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px);max-width:1100px;margin:0 auto}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);padding:0 16px;font-weight:800;cursor:pointer}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;border-bottom:6px solid;border-image:linear-gradient(90deg,var(--red) 0 33%,var(--gold) 33% 66%,var(--green) 66%) 1;padding-bottom:14px}
+h1{font:400 clamp(30px,5vw,46px)/1.05 Rye,serif;margin:0;color:var(--red);text-shadow:2px 2px 0 var(--gold)}
+.sub{color:var(--mute);margin:4px 0 0;max-width:60ch}
+.steps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;margin-top:20px}
+.card{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:16px}
+.card h2{font-size:17px;margin:0 0 8px}
+textarea{width:100%;min-height:150px;border:1.5px solid var(--line);border-radius:10px;background:transparent;padding:10px;font-size:16px;resize:vertical}
+audio{width:100%;margin-top:10px}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+@media(max-width:700px){.steps{grid-template-columns:1fr}}
+</style>
+<header class="band">
+  <div class="top">
+    <div>
+      <h1>Lyrical Bazeh Sync</h1>
+      <p class="sub">Load the song, paste the lyrics you typed, then tap each time a line starts. Copy the timed lyrics and send them to Claude.</p>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="card">
+      <h2>1 · Song</h2>
+      <input id="file" type="file" accept="audio/*">
+      <audio id="aud" controls preload="auto"></audio>
+      <p class="hint" id="songname">No song loaded yet.</p>
+    </div>
+    <div class="card">
+      <h2>2 · Lyrics, one line per row</h2>
+      <textarea id="lyr" placeholder="Type or paste the lyrics here.&#10;One screen line per row.&#10;Blank rows are ignored."></textarea>
+      <p class="hint">Keep each row short, 1 to 2 sung phrases, the way you want it on screen. Your text is kept on this device until you clear it.</p>
+    </div>
+  </div>
+</header>
+
+<style>
+.desk{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+.sheet{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:8px;max-height:420px;overflow-y:auto}
+.ln{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;padding:8px 10px;border-radius:8px;align-items:baseline}
+.ln .t{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px;white-space:nowrap}
+.ln.done .t{color:var(--green);font-weight:800}
+.ln.next{background:color-mix(in srgb,var(--gold) 28%,transparent);font-weight:800}
+.ln.next .t{color:var(--ink)}
+.empty{color:var(--mute);padding:24px;text-align:center}
+.pad{display:flex;flex-direction:column;gap:12px}
+#tap{min-height:180px;font:400 clamp(34px,6vw,52px)/1 Rye,serif;color:#fff;border:0;border-radius:20px;background:radial-gradient(circle at 50% 35%,#ff4a3d,var(--red) 60%,#8f150f);box-shadow:0 8px 0 #6d0f0a,0 14px 24px rgb(0 0 0/.25);touch-action:manipulation;user-select:none}
+#tap:active{transform:translateY(5px);box-shadow:0 3px 0 #6d0f0a}
+#tap:disabled{filter:grayscale(.8);opacity:.6}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row button{flex:1 1 auto}
+.stat{font-size:14px;color:var(--mute)}
+.offset{display:flex;align-items:center;gap:8px;font-size:14px}
+.offset input{width:5.5em;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:transparent;padding:0 8px}
+@media(max-width:700px){.desk{grid-template-columns:1fr}.pad{order:-1}#tap{min-height:130px}}
+</style>
+<main class="band">
+  <h2 style="font-size:17px;margin:0 0 10px">3 · Play and tap</h2>
+  <div class="desk">
+    <div class="sheet" id="sheet"><div class="empty">Paste lyrics above and the lines show here.</div></div>
+    <div class="pad">
+      <button id="tap" disabled>TAP</button>
+      <div class="stat" id="stat">Press play, then tap (or hit the space bar) as each line begins.</div>
+      <div class="row">
+        <button id="undo">Undo last tap</button>
+        <button id="back">Back 5 s</button>
+        <button id="reset">Start over</button>
+      </div>
+      <label class="offset">Reaction fix <input id="off" type="number" step="0.05" value="-0.25"> seconds added to every tap</label>
+    </div>
+  </div>
+</main>
+
+<style>
+.out{display:grid;gap:10px}
+pre{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin:0;max-height:300px;font-size:14px;white-space:pre-wrap}
+#copy{background:var(--green);color:#fff;border:0}
+#msg{font-size:14px;color:var(--green);font-weight:800;min-height:1.5em}
+</style>
+<section class="band">
+  <h2 style="font-size:17px;margin:0 0 10px">4 · Timed lyrics</h2>
+  <div class="out">
+    <div class="row"><button id="copy">Copy timed lyrics</button><button id="copyDesc">Copy for YouTube description</button><button id="clear">Clear lyrics</button></div>
+    <div id="msg" aria-live="polite"></div>
+    <pre id="lrc">Timed lines appear here as you tap.</pre>
+  </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const aud=$('aud'),lyr=$('lyr'),sheet=$('sheet'),tap=$('tap'),lrcEl=$('lrc');
+let lines=[],times=[],song='';
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>{t=Math.max(0,t);const m=Math.floor(t/60),s=t-m*60;return String(m).padStart(2,'0')+':'+s.toFixed(2).padStart(5,'0')};
+try{lyr.value=localStorage.getItem('lb-lyrics')||''}catch(e){}
+function parse(){lines=lyr.value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);times=times.slice(0,lines.length);render()}
+function render(){
+  if(!lines.length){sheet.innerHTML='<div class="empty">Paste lyrics above and the lines show here.</div>'}
+  else sheet.innerHTML=lines.map((l,i)=>`<div class="ln ${i<times.length?'done':''} ${i===times.length?'next':''}" id="l${i}"><span class="t">${i<times.length?fmt(times[i]):'--:--'}</span><span>${esc(l)}</span></div>`).join('');
+  const nx=$('l'+times.length);if(nx)nx.scrollIntoView({block:'center',behavior:'smooth'});
+  tap.disabled=!aud.src||!lines.length||times.length>=lines.length;
+  $('stat').textContent=!lines.length?'Paste lyrics first.':!aud.src?'Load the song first.':times.length>=lines.length?'All lines timed. Copy them below.':`Line ${times.length+1} of ${lines.length} is next.`;
+  const off=parseFloat($('off').value)||0;
+  lrcEl.textContent=times.length?(song?'# '+song+'\n':'')+times.map((t,i)=>`[${fmt(t+off)}] ${lines[i]}`).join('\n'):'Timed lines appear here as you tap.';
+}
+lyr.addEventListener('input',()=>{try{localStorage.setItem('lb-lyrics',lyr.value)}catch(e){}parse()});
+$('file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;song=f.name.replace(/\.[^.]+$/,'');aud.src=URL.createObjectURL(f);$('songname').textContent=song;times=[];render()});
+function doTap(){if(tap.disabled)return;if(aud.paused){aud.play().catch(()=>{})}times.push(aud.currentTime);render()}
+tap.addEventListener('pointerdown',e=>{e.preventDefault();doTap()});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target!==lyr&&e.target.tagName!=='INPUT'){e.preventDefault();doTap()}});
+$('undo').addEventListener('click',()=>{times.pop();render()});
+$('back').addEventListener('click',()=>{aud.currentTime=Math.max(0,aud.currentTime-5);while(times.length&&times[times.length-1]>aud.currentTime)times.pop();render()});
+$('reset').addEventListener('click',()=>{times=[];aud.currentTime=0;aud.pause();render()});
+$('off').addEventListener('input',render);
+$('clear').addEventListener('click',()=>{lyr.value='';try{localStorage.removeItem('lb-lyrics')}catch(e){}times=[];parse()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(lrcEl.textContent);$('msg').textContent='Copied. Paste it into the chat with Claude.'}catch(e){const r=document.createRange();r.selectNodeContents(lrcEl);const s=getSelection();s.removeAllRanges();s.addRange(r);$('msg').textContent='Text selected. Press copy on your device.'}});
+$('copyDesc').addEventListener('click',async()=>{const txt='LYRICS\n\n'+lines.join('\n\n');if(!lines.length){$('msg').textContent='Paste lyrics first.';return}try{await navigator.clipboard.writeText(txt);$('msg').textContent='Copied in description format. Paste it under LYRICS in YouTube.'}catch(e){lrcEl.textContent=txt;const r=document.createRange();r.selectNodeContents(lrcEl);const s=getSelection();s.removeAllRanges();s.addRange(r);$('msg').textContent='Text selected below. Press copy on your device.'}});
+parse();
+}
+</script>
+</body>
+</html>
