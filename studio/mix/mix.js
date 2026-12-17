@@ -26,6 +26,7 @@
   // ---------- adding songs ----------
   function guessTitle(name) {
     let b = name.replace(/\.[^.]+$/, "").replace(/^[0-9a-f]{8}-/i, "").replace(/_[A-Za-z0-9_-]{11}$/, "");
+    b = b.replace(/_+/g, " ");
     b = b.replace(/[([](official|lyrics?|audio|video|visuali[sz]er|hd|hq)[^)\]]*[)\]]/gi, "").replace(/\b(official|lyrics?|visuali[sz]er|music video|audio|hd|hq)\b.*$/i, "").replace(/_+/g, " ").replace(/\s+/g, " ").trim();
     const parts = b.split(/\s*[-–]\s+|\s+[-–]\s*/);
     return parts.length >= 2 ? `${parts[0].trim()} – ${parts.slice(1).join(" ").trim()}` : b;
