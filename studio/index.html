@@ -26,6 +26,7 @@
     header b { font:800 1.25rem var(--display); }
     header nav { display:flex; gap:18px; font:600 .95rem var(--display); }
     header nav a { color:var(--cream); text-decoration:none; }
+    header nav a[aria-current] { color:var(--gold); }
     .app { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:28px; padding:24px clamp(14px,3vw,32px) 80px; max-width:1500px; margin:0 auto; }
     .steps { display:grid; gap:18px; align-content:start; }
     .step { background:var(--night-2); border:1px solid var(--line); border-radius:14px; padding:18px 20px 20px; }
@@ -87,7 +88,7 @@
 <body>
   <header>
     <b>Bazeh Studio</b>
-    <nav><a href="../sync/">Sync lyrics</a><a href="../">Bazeh Radio</a></nav>
+    <nav><a href="./" aria-current="page">Lyric videos</a><a href="mix/">Mixtapes</a><a href="../sync/">Sync lyrics</a><a href="../">Radio</a></nav>
   </header>
 
   <p class="warn" id="nosupport" hidden style="margin:16px">This browser can't export video. Open Bazeh Studio in Chrome or Edge on a laptop (or Chrome on Android).</p>
