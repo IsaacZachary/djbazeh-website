@@ -94,6 +94,7 @@ window.BAZEH = {
 
   // Vertical shorts, hosted in /media.
   reels: [
+    { file: "hello-mama-africa-2", title: "Garnett Silk – Hello Mama Africa" },
     { file: "remember-me-1", title: "Lucky Dube – Remember Me" },
     { file: "if-loving-you-is-wrong-1", title: "Glen Washington – If Loving You Is Wrong" },
     { file: "cherry-oh-baby-1", title: "Eric Donaldson – Cherry Oh Baby" },
@@ -111,6 +112,8 @@ window.BAZEH = {
     { file: "better-plant-some-loving-2", title: "Better Plant Some Loving – let it grow" },
     { file: "richie-spice-mix-2", title: "Richie Spice – Youths Dem Cold" },
     { file: "lovers-rock-mix-2", title: "Gregory Isaacs into Lucky Dube" },
+    { file: "hello-mama-africa-1", title: "Hello Mama Africa – I'ma coming home" },
+    { file: "hello-mama-africa-3", title: "Hello Mama Africa – the golden sunshine" },
     { file: "remember-me-3", title: "Remember Me – streets of Soweto" },
     { file: "if-loving-you-is-wrong-3", title: "If Loving You Is Wrong – how it ends" },
     { file: "cherry-oh-baby-3", title: "Cherry Oh Baby – sing it one more time" },
@@ -123,6 +126,7 @@ window.BAZEH = {
 
   // Lyric videos (play from YouTube so every view counts on the channel). Newest first.
   lyrics: [
+    { yt: "YJmJzfQOHTI", artist: "Garnett Silk", song: "Hello Mama Africa", tag: "Roots" },
     { yt: "e3q_7cKS9o0", artist: "Lucky Dube", song: "Remember Me", tag: "Roots" },
     { yt: "X72mhtlDm3Q", artist: "Eric Donaldson", song: "Cherry Oh Baby", tag: "Lovers rock" },
     { yt: "Ns_lr_07YRM", artist: "Glen Washington", song: "If Loving You Is Wrong", tag: "Lovers rock" },
