@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Bazeh Studio – lyric video maker</title>
+  <meta name="theme-color" content="#0a1a1c">
+  <link rel="icon" href="../favicon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <style>
+    @font-face { font-family:"Lora"; src:url(../fonts/Lora.woff) format("woff"); font-weight:400 700; font-display:swap; }
+    @font-face { font-family:"Lora"; src:url(../fonts/Lora-Italic.woff) format("woff"); font-style:italic; font-weight:400 700; font-display:swap; }
+    @font-face { font-family:"Montserrat"; src:url(../fonts/Montserrat.woff) format("woff"); font-weight:100 900; font-display:swap; }
+    @font-face { font-family:"Bricolage Grotesque"; src:url(../fonts/Bricolage-Regular.woff) format("woff"); font-weight:400 500; font-display:swap; }
+    @font-face { font-family:"Bricolage Grotesque"; src:url(../fonts/Bricolage-Bold.woff) format("woff"); font-weight:600 800; font-display:swap; }
+  </style>
+  <style>
+    :root { --night:#10272a; --night-2:#173538; --deep:#0a1a1c; --line:rgba(246,238,223,.14); --cream:#f6eedf; --smoke:#a9bcb7; --gold:#f2b705; --red:#d7261e; --green:#1f8a3b; --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Lora",Georgia,serif; }
+    *,*::before,*::after { box-sizing:border-box; }
+    body { margin:0; background:var(--night); color:var(--cream); font:400 1rem/1.6 var(--body); }
+    a { color:var(--gold); }
+    :focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:14px clamp(14px,3vw,32px); border-bottom:1px solid var(--line); background:var(--deep); position:sticky; top:0; z-index:5; }
+    header b { font:800 1.25rem var(--display); }
+    header nav { display:flex; gap:18px; font:600 .95rem var(--display); }
+    header nav a { color:var(--cream); text-decoration:none; }
+    .app { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:28px; padding:24px clamp(14px,3vw,32px) 80px; max-width:1500px; margin:0 auto; }
+    .steps { display:grid; gap:18px; align-content:start; }
+    .step { background:var(--night-2); border:1px solid var(--line); border-radius:14px; padding:18px 20px 20px; }
+    .step h2 { font:800 1.25rem/1.2 var(--display); margin:0 0 4px; display:flex; gap:10px; align-items:center; }
+    .step h2 span { width:28px; height:28px; border-radius:50%; background:var(--gold); color:var(--deep); display:grid; place-items:center; font-size:.95rem; flex:none; }
+    .step.done h2 span { background:var(--green); color:var(--cream); }
+    .hint { color:var(--smoke); font-size:.92rem; margin:0 0 12px; }
+    label { display:grid; gap:5px; font:600 .9rem var(--display); }
+    .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    input, select, textarea { font:400 1rem var(--body); color:var(--cream); background:var(--deep); border:1px solid rgba(246,238,223,.25); border-radius:8px; padding:10px 12px; width:100%; }
+    textarea { min-height:170px; font:400 .88rem/1.5 ui-monospace,Menlo,monospace; resize:vertical; }
+    input:focus, select:focus, textarea:focus { border-color:var(--gold); outline:none; }
+    .drop { display:grid; place-items:center; text-align:center; gap:4px; border:2px dashed rgba(246,238,223,.3); border-radius:12px; padding:18px; cursor:pointer; color:var(--smoke); }
+    .drop.over, .drop:hover { border-color:var(--gold); color:var(--cream); }
+    .drop strong { color:var(--cream); font:700 1rem var(--display); }
+    .drop input { display:none; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; font:700 .98rem/1 var(--display); padding:12px 20px; border-radius:999px; border:2px solid transparent; cursor:pointer; text-decoration:none; }
+    .btn-gold { background:var(--gold); color:var(--deep); }
+    .btn-ghost { background:none; color:var(--cream); border-color:rgba(246,238,223,.4); }
+    .btn:disabled { opacity:.4; cursor:default; }
+    .btns { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+    .thumbs { display:grid; grid-template-columns:repeat(auto-fill,minmax(88px,1fr)); gap:8px; margin-top:12px; }
+    .thumbs figure { margin:0; position:relative; aspect-ratio:16/9; border-radius:6px; overflow:hidden; background:#000; }
+    .thumbs img { width:100%; height:100%; object-fit:cover; }
+    .thumbs button { position:absolute; top:4px; right:4px; border:0; border-radius:50%; width:22px; height:22px; background:rgba(0,0,0,.7); color:#fff; cursor:pointer; line-height:1; }
+    .brandpick { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+    .brandpick button { width:64px; aspect-ratio:1; border-radius:6px; border:2px solid transparent; padding:0; overflow:hidden; cursor:pointer; background:#000; }
+    .brandpick button img { width:100%; height:100%; object-fit:cover; }
+    .status { font-size:.9rem; color:var(--smoke); margin:8px 0 0; }
+    .status.ok { color:#7fd18f; } .status.bad { color:#ff8a80; }
+    .seg { display:inline-flex; border:1px solid rgba(246,238,223,.3); border-radius:999px; overflow:hidden; }
+    .seg button { background:none; border:0; color:var(--cream); padding:8px 16px; font:600 .9rem var(--display); cursor:pointer; }
+    .seg button[aria-pressed="true"] { background:var(--cream); color:var(--deep); }
+
+    .stage { position:sticky; top:76px; align-self:start; display:grid; gap:12px; }
+    .screen { background:#000; border-radius:12px; overflow:hidden; display:grid; place-items:center; border:1px solid var(--line); }
+    .screen canvas { width:100%; height:auto; display:block; }
+    .screen.vert canvas { width:auto; height:min(70vh,640px); }
+    .transport { display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center; }
+    .transport input[type=range] { padding:0; accent-color:var(--gold); background:none; border:0; }
+    .tlabel { font:600 .85rem var(--display); color:var(--smoke); font-variant-numeric:tabular-nums; }
+    .play { width:46px; height:46px; border-radius:50%; border:0; background:var(--gold); color:var(--deep); cursor:pointer; font:800 1rem var(--display); }
+    .shortrange { display:grid; grid-template-columns:1fr 1fr auto; gap:10px; align-items:end; }
+    .progress { height:10px; border-radius:6px; background:rgba(246,238,223,.12); overflow:hidden; }
+    .progress span { display:block; height:100%; width:0; background:var(--gold); transition:width .2s; }
+    .results { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+    .results li { display:flex; justify-content:space-between; gap:10px; align-items:center; background:var(--deep); border:1px solid var(--line); border-radius:10px; padding:10px 14px; }
+    .results small { color:var(--smoke); }
+    .caps { display:grid; gap:12px; }
+    .cap { background:var(--deep); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+    .cap header { position:static; padding:0 0 6px; border:0; background:none; display:flex; justify-content:space-between; }
+    .cap header b { font-size:.95rem; }
+    .cap pre { margin:0; white-space:pre-wrap; font:400 .88rem/1.5 var(--body); max-height:220px; overflow:auto; }
+    .cap button { background:none; border:1px solid rgba(246,238,223,.35); color:var(--cream); border-radius:999px; padding:4px 12px; font:600 .8rem var(--display); cursor:pointer; }
+    .warn { background:rgba(215,38,30,.15); border:1px solid rgba(215,38,30,.5); border-radius:10px; padding:10px 14px; font-size:.92rem; }
+    @media (max-width:980px) { .app { grid-template-columns:1fr; } .stage { position:static; order:-1; } .screen.vert canvas { height:min(60vh,520px); } }
+  </style>
+</head>
+<body>
+  <header>
+    <b>Bazeh Studio</b>
+    <nav><a href="../sync/">Sync lyrics</a><a href="../">Bazeh Radio</a></nav>
+  </header>
+
+  <p class="warn" id="nosupport" hidden style="margin:16px">This browser can't export video. Open Bazeh Studio in Chrome or Edge on a laptop (or Chrome on Android).</p>
+
+  <main class="app">
+    <div class="steps">
+      <section class="step" id="s-song">
+        <h2><span>1</span> The song</h2>
+        <p class="hint">Drop the MP3. The silence at the start is cut automatically.</p>
+        <div class="row">
+          <label>Artist<input id="artist" placeholder="Garnett Silk"></label>
+          <label>Song<input id="song" placeholder="Hello Mama Africa"></label>
+        </div>
+        <label class="drop" id="audio-drop" style="margin-top:12px">
+          <strong>Drop the song here</strong><span id="audio-name">MP3, M4A or WAV</span>
+          <input type="file" id="audio-file" accept="audio/*">
+        </label>
+      </section>
+
+      <section class="step" id="s-lrc">
+        <h2><span>2</span> The lyrics</h2>
+        <p class="hint">Paste the LRC from <a href="../sync/" target="_blank">Sync lyrics</a>. For dancehall with meanings, write <code>patois | English</code> on a line.</p>
+        <textarea id="lrc" spellcheck="false" placeholder="[00:13.52] Hello Mama Africa, how are you?"></textarea>
+        <p class="status" id="lrc-status"></p>
+      </section>
+
+      <section class="step" id="s-img">
+        <h2><span>3</span> The visuals</h2>
+        <p class="hint">Add 3 to 6 pictures in story order, or tap DJ Bazeh brand backgrounds.</p>
+        <label class="drop" id="img-drop">
+          <strong>Drop pictures here</strong><span>PNG, JPG or WEBP</span>
+          <input type="file" id="img-file" accept="image/*" multiple>
+        </label>
+        <div class="brandpick" id="brandpick"></div>
+        <div class="thumbs" id="thumbs"></div>
+      </section>
+
+      <section class="step" id="s-style">
+        <h2><span>4</span> The look</h2>
+        <div class="row">
+          <label>Style
+            <select id="style"><option value="classic">Soothing classic (lovers rock, roots)</option><option value="dancehall">Bold dancehall</option></select>
+          </label>
+          <label>Quality
+            <select id="quality"><option value="1080">1080p (best)</option><option value="720">720p (faster)</option></select>
+          </label>
+        </div>
+      </section>
+
+      <section class="step" id="s-caps">
+        <h2><span>5</span> Captions</h2>
+        <p class="hint">Pick the hook line and the captions for every platform write themselves.</p>
+        <label>Hook line<select id="hook"></select></label>
+        <div class="caps" id="caps" style="margin-top:12px"></div>
+      </section>
+    </div>
+
+    <div class="stage">
+      <div class="seg" role="group" aria-label="Format">
+        <button type="button" id="fmt-full" aria-pressed="true">Full video 16:9</button>
+        <button type="button" id="fmt-short" aria-pressed="false">Short 9:16</button>
+      </div>
+      <div class="screen" id="screen"><canvas id="cv" width="1280" height="720"></canvas></div>
+      <div class="transport">
+        <button class="play" id="play" type="button" aria-label="Play preview">▶</button>
+        <input type="range" id="scrub" min="0" max="100" step="0.1" value="0" aria-label="Preview position">
+        <span class="tlabel" id="tlabel">0:00</span>
+      </div>
+      <div class="shortrange" id="shortrange" hidden>
+        <label>Short starts at<select id="s-start"></select></label>
+        <label>Ends after<select id="s-end"></select></label>
+        <span class="tlabel" id="s-len"></span>
+      </div>
+      <div class="btns">
+        <button class="btn btn-gold" id="make" type="button" disabled>Make full video</button>
+        <button class="btn btn-ghost" id="cancel" type="button" hidden>Stop</button>
+      </div>
+      <div class="progress" hidden id="progress"><span></span></div>
+      <p class="status" id="make-status">Add the song, lyrics and pictures to start.</p>
+      <ul class="results" id="results"></ul>
+    </div>
+  </main>
+
+  <script src="mp4-muxer.min.js"></script>
+  <script src="studio.js"></script>
+  <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function () {});</script>
+</body>
+</html>

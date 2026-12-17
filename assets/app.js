@@ -407,6 +407,10 @@
   Object.entries(D.socials).forEach(([k, url]) => soc.append(el("li", {}, [el("a", { href: url, target: "_blank", rel: "noopener", textContent: names[k] })])));
   $("#year").textContent = new Date().getFullYear();
 
+  // ================= OFFLINE =================
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+  audio.addEventListener("error", () => { if (!navigator.onLine) { $("#dock-mode").textContent = "You're offline"; $("#dock-sub").textContent = "The radio and mixes need internet. Lyric tools still work."; } });
+
   // ================= TICK =================
   paintStation(); paintLive();
   setInterval(() => { paintStation(); paintLive(); }, 15000);
