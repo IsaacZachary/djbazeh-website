@@ -53,6 +53,14 @@ h3 { font-size: 1.3rem; font-weight: 700; letter-spacing: 0; }
 .top nav { display: flex; gap: clamp(12px, 2.2vw, 26px); align-items: center; }
 .top nav a { color: var(--cream); text-decoration: none; font: 600 .98rem var(--display); }
 .top nav a:hover { color: var(--gold); }
+.menu-btn { display: none; }
+.studio-menu { position: relative; }
+.studio-link { display: inline-flex; align-items: center; gap: 6px; }
+.studio-link::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-3px); }
+.studio-sub { position: absolute; top: 100%; left: -14px; padding-top: 10px; display: none; min-width: 210px; }
+.studio-sub::before { content: ""; position: absolute; inset: 10px 0 0; background: var(--deep); border: 1px solid var(--line); border-radius: 10px; z-index: -1; }
+.studio-sub a { display: block; padding: 10px 16px; }
+.studio-menu:hover .studio-sub, .studio-menu:focus-within .studio-sub { display: block; }
 .top .nav-book { border: 2px solid var(--gold); padding: 8px 16px; border-radius: 999px; color: var(--gold); }
 
 /* ---------- the station ---------- */
@@ -255,7 +263,16 @@ input[type="date"] { color-scheme: dark; }
 
 /* ---------- small screens ---------- */
 @media (max-width: 900px) {
-  .top nav a:not(.nav-book) { display: none; }
+  .menu-btn { display: inline-flex; background: rgba(10,26,28,.6); color: var(--cream); border: 2px solid rgba(246,238,223,.5); border-radius: 999px; padding: 8px 18px; font: 700 .95rem var(--display); cursor: pointer; }
+  .top nav { display: none; position: fixed; inset: 72px 12px auto; flex-direction: column; align-items: stretch; gap: 0; background: var(--deep); border: 1px solid var(--line); border-radius: 14px; padding: 8px; z-index: 70; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+  .top nav.open { display: flex; }
+  .top nav a { padding: 12px 14px; border-radius: 8px; }
+  .top nav a:hover { background: var(--night-2); }
+  .studio-link::after { display: none; }
+  .studio-sub { position: static; display: block; padding: 0 0 0 14px; min-width: 0; }
+  .studio-sub::before { display: none; }
+  .studio-sub a { font-weight: 500 !important; color: var(--smoke) !important; }
+  .top .nav-book { text-align: center; margin-top: 6px; }
   .station { padding-top: 90px; }
   .station-inner { grid-template-columns: minmax(0, 1fr); }
   .deck { width: min(70vw, 300px); order: -1; }

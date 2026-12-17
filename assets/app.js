@@ -407,8 +407,18 @@
   Object.entries(D.socials).forEach(([k, url]) => soc.append(el("li", {}, [el("a", { href: url, target: "_blank", rel: "noopener", textContent: names[k] })])));
   $("#year").textContent = new Date().getFullYear();
 
+  // ================= MENU (phones) =================
+  const menuBtn = $("#menu-btn"), menu = $("#menu");
+  menuBtn.addEventListener("click", () => { const o = menu.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", String(o)); menuBtn.textContent = o ? "Close" : "Menu"; });
+  menu.addEventListener("click", (e) => { if (e.target.tagName === "A" && menu.classList.contains("open")) menuBtn.click(); });
+
   // ================= OFFLINE =================
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+  if ("serviceWorker" in navigator) {
+    const had = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.register("/sw.js").then((r) => r.update()).catch(() => {});
+    let reloaded = false;   // a new version of the site took over: show it straight away
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (had && !reloaded) { reloaded = true; location.reload(); } });
+  }
   audio.addEventListener("error", () => { if (!navigator.onLine) { $("#dock-mode").textContent = "You're offline"; $("#dock-sub").textContent = "The radio and mixes need internet. Lyric tools still work."; } });
 
   // ================= TICK =================
