@@ -62,14 +62,14 @@ audio{width:100%;margin-top:10px}
 
 <style>
 .desk{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
-.sheet{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:8px;max-height:420px;overflow-y:auto}
+.sheet{position:relative;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:8px;max-height:420px;overflow-y:auto;overscroll-behavior:contain}
 .ln{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;padding:8px 10px;border-radius:8px;align-items:baseline}
 .ln .t{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px;white-space:nowrap}
 .ln.done .t{color:var(--green);font-weight:800}
 .ln.next{background:color-mix(in srgb,var(--gold) 28%,transparent);font-weight:800}
 .ln.next .t{color:var(--ink)}
 .empty{color:var(--mute);padding:24px;text-align:center}
-.pad{display:flex;flex-direction:column;gap:12px}
+.pad{display:flex;flex-direction:column;gap:12px;position:sticky;top:12px;align-self:start}
 #tap{min-height:180px;font:400 clamp(34px,6vw,52px)/1 Rye,serif;color:#fff;border:0;border-radius:20px;background:radial-gradient(circle at 50% 35%,#ff4a3d,var(--red) 60%,#8f150f);box-shadow:0 8px 0 #6d0f0a,0 14px 24px rgb(0 0 0/.25);touch-action:manipulation;user-select:none}
 #tap:active{transform:translateY(5px);box-shadow:0 3px 0 #6d0f0a}
 #tap:disabled{filter:grayscale(.8);opacity:.6}
@@ -78,7 +78,7 @@ audio{width:100%;margin-top:10px}
 .stat{font-size:14px;color:var(--mute)}
 .offset{display:flex;align-items:center;gap:8px;font-size:14px}
 .offset input{width:5.5em;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:transparent;padding:0 8px}
-@media(max-width:700px){.desk{grid-template-columns:1fr}.pad{order:-1}#tap{min-height:130px}}
+@media(max-width:700px){.desk{grid-template-columns:1fr}.sheet{max-height:48vh}.pad{order:1;position:sticky;top:auto;bottom:0;z-index:5;gap:8px;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:var(--bg)}#tap{min-height:110px}.pad .stat,.pad .offset{display:none}}
 </style>
 <main class="band">
   <h2 style="font-size:17px;margin:0 0 10px">3 · Play and tap</h2>
@@ -124,7 +124,7 @@ function parse(){lines=lyr.value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean)
 function render(){
   if(!lines.length){sheet.innerHTML='<div class="empty">Paste lyrics above and the lines show here.</div>'}
   else sheet.innerHTML=lines.map((l,i)=>`<div class="ln ${i<times.length?'done':''} ${i===times.length?'next':''}" id="l${i}"><span class="t">${i<times.length?fmt(times[i]):'--:--'}</span><span>${esc(l)}</span></div>`).join('');
-  const nx=$('l'+times.length);if(nx)nx.scrollIntoView({block:'center',behavior:'smooth'});
+  const nx=$('l'+times.length);if(nx)sheet.scrollTo({top:nx.offsetTop-sheet.clientHeight/2+nx.offsetHeight/2,behavior:'smooth'});
   tap.disabled=!aud.src||!lines.length||times.length>=lines.length;
   $('stat').textContent=!lines.length?'Paste lyrics first.':!aud.src?'Load the song first.':times.length>=lines.length?'All lines timed. Copy them below.':`Line ${times.length+1} of ${lines.length} is next.`;
   const off=parseFloat($('off').value)||0;
