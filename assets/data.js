@@ -94,6 +94,7 @@ window.BAZEH = {
 
   // Vertical shorts, hosted in /media.
   reels: [
+    { file: "love-has-found-its-way-1", title: "Dennis Brown – Love Has Found Its Way" },
     { file: "putting-up-resistance-1", title: "Beres Hammond – Putting Up Resistance" },
     { file: "hello-mama-africa-2", title: "Garnett Silk – Hello Mama Africa" },
     { file: "remember-me-1", title: "Lucky Dube – Remember Me" },
@@ -117,6 +118,8 @@ window.BAZEH = {
     { file: "hello-mama-africa-3", title: "Hello Mama Africa – the golden sunshine" },
     { file: "putting-up-resistance-2", title: "Putting Up Resistance – blow wind blow" },
     { file: "putting-up-resistance-3", title: "Putting Up Resistance – I'm gonna work it out" },
+    { file: "love-has-found-its-way-2", title: "Love Has Found Its Way – Jah has made you mine" },
+    { file: "love-has-found-its-way-3", title: "Love Has Found Its Way – even a blind man could see" },
     { file: "remember-me-3", title: "Remember Me – streets of Soweto" },
     { file: "if-loving-you-is-wrong-3", title: "If Loving You Is Wrong – how it ends" },
     { file: "cherry-oh-baby-3", title: "Cherry Oh Baby – sing it one more time" },
@@ -129,6 +132,7 @@ window.BAZEH = {
 
   // Lyric videos (play from YouTube so every view counts on the channel). Newest first.
   lyrics: [
+    { yt: "bMRPnbdxlr4", artist: "Dennis Brown", song: "Love Has Found Its Way", tag: "Lovers rock" },
     { yt: "sEKoPh7Nm6s", artist: "Beres Hammond", song: "Putting Up Resistance", tag: "Roots" },
     { yt: "YJmJzfQOHTI", artist: "Garnett Silk", song: "Hello Mama Africa", tag: "Roots" },
     { yt: "e3q_7cKS9o0", artist: "Lucky Dube", song: "Remember Me", tag: "Roots" },
