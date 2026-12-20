@@ -19,6 +19,33 @@ window.BAZEH = {
   // tracks = [start second, "Artist – Song"]. peaks = waveform file made by tools/peaks.py.
   mixes: [
     {
+      id: "kenyan2", title: "Kenyan Hits Mix Vol. 2", genre: "Kenyan hits", added: "2026-12-19",
+      audio: "audio/kenyan-hits-vol2.m4a", yt: "gsE-X72kP2A", sleeve: "sleeve-kenyan.webp", length: 3749,
+      blurb: "Wakadinali, Toxic Lyrikali, Kapitani and Virusi Mbaya: 20 songs, one hour, non-stop.",
+      tracks: [
+        [0.0, "Wakadinali – Blow (Deluxe)"],
+        [281.74, "Toxic Lyrikali – Mafia Boss"],
+        [495.82, "Kapitani – Control"],
+        [685.53, "Virusi Mbaya – YoYo ft. Sewersydaa & Mkadinali"],
+        [860.07, "Wakadinali – Za Kimotho"],
+        [1128.77, "Toxic Lyrikali & Kapitani – Most Wanted"],
+        [1287.84, "Virusi Mbaya – Tempted To Touch ft. Kapitani"],
+        [1456.83, "Kapitani – Banana ft. Savara"],
+        [1607.28, "Wakadinali – Mamacita"],
+        [1799.31, "Toxic Lyrikali – Backbencher"],
+        [1968.5, "Virusi Mbaya – Shughuli ft. Toxic Lyrikali"],
+        [2152.9, "Kapitani – Niwashe"],
+        [2308.18, "Wakadinali – Last Dance"],
+        [2506.65, "Toxic Lyrikali – Time"],
+        [2683.74, "Virusi Mbaya – Hapatikani ft. Scar Mkadinali"],
+        [2836.73, "Kapitani – Huyo Ndo Mimi"],
+        [2964.85, "Kapitani & Toxic Lyrikali – Shing"],
+        [3124.61, "Virusi Mbaya – Have Mercy ft. Scar Mkadinali"],
+        [3331.34, "Wakadinali – McMca"],
+        [3567.33, "Virusi Mbaya – Big Bad Boys ft. SewerSydaa"],
+      ],
+    },
+    {
       id: "gregory", title: "Gregory Isaacs – Classics with Lyrics", genre: "Lovers rock", added: "2026-12-11",
       audio: "audio/gregory-isaacs-classics.m4a", yt: "wzUgxnyj998", sleeve: "sleeve-gregory.webp", length: 2654,
       blurb: "The Cool Ruler from Night Nurse to Better Plant Some Loving, with the medleys in between.",
@@ -85,7 +112,7 @@ window.BAZEH = {
     { id: "night", name: "Night Shift Sessions", from: 0, to: 6, mixes: ["lovers", "gregory"], about: "Smooth company for everyone working through the night." },
     { id: "sunrise", name: "Sunrise Roots", from: 6, to: 10, mixes: ["richie"], about: "Conscious roots to start the day right." },
     { id: "midday", name: "Midday Selection", from: 10, to: 16, mixes: ["gregory", "richie", "lovers"], about: "A bit of everything from the crate." },
-    { id: "drive", name: "Drive Time", from: 16, to: 20, mixes: ["richie", "gregory"], about: "Roots and culture for the ride home." },
+    { id: "drive", name: "Drive Time", from: 16, to: 20, mixes: ["kenyan2", "richie", "gregory"], about: "Kenyan hits and roots for the ride home." },
     { id: "lounge", name: "Lovers Lounge", from: 20, to: 24, mixes: ["lovers", "gregory"], about: "Lights low, lovers rock all evening." },
   ],
 
