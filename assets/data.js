@@ -121,6 +121,8 @@ window.BAZEH = {
 
   // Vertical shorts, hosted in /media.
   reels: [
+    { file: "brown-skin-1", title: "Richie Spice – Brown Skin" },
+    { file: "good-thing-going-1", title: "Sugar Minott – Good Thing Going" },
     { file: "rockaway-1", title: "Beres Hammond – Rockaway" },
     { file: "sara-1", title: "Frankie Paul – Sara" },
     { file: "carpenter-1", title: "John Holt – If I Were a Carpenter" },
@@ -133,6 +135,10 @@ window.BAZEH = {
     { file: "rockaway-3", title: "Rockaway – when love used to reign" },
     { file: "sara-3", title: "Sara – danger in your eyes" },
     { file: "carpenter-3", title: "If I Were a Carpenter – your soft shoe shiner" },
+    { file: "brown-skin-2", title: "Brown Skin – the way you smile" },
+    { file: "good-thing-going-2", title: "Good Thing Going – that girl and me" },
+    { file: "brown-skin-3", title: "Brown Skin – so glad that Jah made a woman" },
+    { file: "good-thing-going-3", title: "Good Thing Going – gonna last eternally" },
     { file: "rumours-1", title: "Gregory Isaacs – Rumours" },
     { file: "rumours-3", title: "Rumours – Please Mr. Officer" },
     { file: "love-has-found-its-way-1", title: "Dennis Brown – Love Has Found Its Way" },
@@ -174,6 +180,8 @@ window.BAZEH = {
 
   // Lyric videos (play from YouTube so every view counts on the channel). Newest first.
   lyrics: [
+    { yt: "ETmuNTZdmwQ", artist: "Sugar Minott", song: "Good Thing Going", tag: "Lovers rock" },
+    { yt: "LbFIN2sWRDI", artist: "Richie Spice", song: "Brown Skin", tag: "Roots" },
     { yt: "oWCuABuX58M", artist: "Lucky Dube", song: "It's Not Easy", tag: "Roots" },
     { yt: "gh4voxrj2hk", artist: "John Holt", song: "If I Were a Carpenter", tag: "Lovers rock" },
     { yt: "J3cCUX-6OsA", artist: "Frankie Paul", song: "Sara", tag: "Lovers rock" },
