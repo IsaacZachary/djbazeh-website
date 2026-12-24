@@ -121,6 +121,8 @@ window.BAZEH = {
 
   // Vertical shorts, hosted in /media.
   reels: [
+    { file: "silly-games-1", title: "Janet Kay – Silly Games" },
+    { file: "still-going-strong-1", title: "Glen Washington – Still Going Strong" },
     { file: "brown-skin-1", title: "Richie Spice – Brown Skin" },
     { file: "good-thing-going-1", title: "Sugar Minott – Good Thing Going" },
     { file: "rockaway-1", title: "Beres Hammond – Rockaway" },
@@ -139,6 +141,10 @@ window.BAZEH = {
     { file: "good-thing-going-2", title: "Good Thing Going – that girl and me" },
     { file: "brown-skin-3", title: "Brown Skin – so glad that Jah made a woman" },
     { file: "good-thing-going-3", title: "Good Thing Going – gonna last eternally" },
+    { file: "silly-games-2", title: "Silly Games – THAT high note" },
+    { file: "still-going-strong-2", title: "Still Going Strong – King of Kings" },
+    { file: "silly-games-3", title: "Silly Games – I can see it in your eyes" },
+    { file: "still-going-strong-3", title: "Still Going Strong – stronger and stronger" },
     { file: "rumours-1", title: "Gregory Isaacs – Rumours" },
     { file: "rumours-3", title: "Rumours – Please Mr. Officer" },
     { file: "love-has-found-its-way-1", title: "Dennis Brown – Love Has Found Its Way" },
@@ -180,6 +186,8 @@ window.BAZEH = {
 
   // Lyric videos (play from YouTube so every view counts on the channel). Newest first.
   lyrics: [
+    { yt: "DeVTdGusM5s", artist: "Janet Kay", song: "Silly Games", tag: "Lovers rock" },
+    { yt: "iuS7gTwaDhQ", artist: "Glen Washington", song: "Still Going Strong", tag: "Roots" },
     { yt: "ETmuNTZdmwQ", artist: "Sugar Minott", song: "Good Thing Going", tag: "Lovers rock" },
     { yt: "LbFIN2sWRDI", artist: "Richie Spice", song: "Brown Skin", tag: "Roots" },
     { yt: "oWCuABuX58M", artist: "Lucky Dube", song: "It's Not Easy", tag: "Roots" },
