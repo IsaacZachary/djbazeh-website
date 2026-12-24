@@ -121,6 +121,18 @@ window.BAZEH = {
 
   // Vertical shorts, hosted in /media.
   reels: [
+    { file: "rockaway-1", title: "Beres Hammond – Rockaway" },
+    { file: "sara-1", title: "Frankie Paul – Sara" },
+    { file: "carpenter-1", title: "John Holt – If I Were a Carpenter" },
+    { file: "its-not-easy-1", title: "Lucky Dube – It's Not Easy" },
+    { file: "rockaway-2", title: "Rockaway – Beres hails the legends" },
+    { file: "its-not-easy-2", title: "It's Not Easy – what mama said" },
+    { file: "carpenter-2", title: "If I Were a Carpenter – see my love through loneliness" },
+    { file: "sara-2", title: "Sara – love me like you never loved me before" },
+    { file: "its-not-easy-3", title: "It's Not Easy – you looked so beautiful" },
+    { file: "rockaway-3", title: "Rockaway – when love used to reign" },
+    { file: "sara-3", title: "Sara – danger in your eyes" },
+    { file: "carpenter-3", title: "If I Were a Carpenter – your soft shoe shiner" },
     { file: "rumours-1", title: "Gregory Isaacs – Rumours" },
     { file: "rumours-3", title: "Rumours – Please Mr. Officer" },
     { file: "love-has-found-its-way-1", title: "Dennis Brown – Love Has Found Its Way" },
@@ -162,6 +174,10 @@ window.BAZEH = {
 
   // Lyric videos (play from YouTube so every view counts on the channel). Newest first.
   lyrics: [
+    { yt: "oWCuABuX58M", artist: "Lucky Dube", song: "It's Not Easy", tag: "Roots" },
+    { yt: "gh4voxrj2hk", artist: "John Holt", song: "If I Were a Carpenter", tag: "Lovers rock" },
+    { yt: "J3cCUX-6OsA", artist: "Frankie Paul", song: "Sara", tag: "Lovers rock" },
+    { yt: "nRlTyRKSVS8", artist: "Beres Hammond", song: "Rockaway", tag: "Lovers rock" },
     { yt: "PDDomcHSt20", artist: "Gregory Isaacs", song: "Rumours", tag: "Roots" },
     { yt: "bMRPnbdxlr4", artist: "Dennis Brown", song: "Love Has Found Its Way", tag: "Lovers rock" },
     { yt: "sEKoPh7Nm6s", artist: "Beres Hammond", song: "Putting Up Resistance", tag: "Roots" },
