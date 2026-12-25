@@ -121,6 +121,15 @@ window.BAZEH = {
 
   // Vertical shorts, hosted in /media.
   reels: [
+    { file: "here-i-come-1", title: "Dennis Brown – Here I Come" },
+    { file: "equal-rights-1", title: "Peter Tosh – Equal Rights" },
+    { file: "marcus-garvey-1", title: "Burning Spear – Marcus Garvey" },
+    { file: "here-i-come-2", title: "Dennis Brown – Here I Come" },
+    { file: "equal-rights-2", title: "Peter Tosh – Equal Rights" },
+    { file: "marcus-garvey-2", title: "Burning Spear – Marcus Garvey" },
+    { file: "here-i-come-3", title: "Dennis Brown – Here I Come" },
+    { file: "equal-rights-3", title: "Peter Tosh – Equal Rights" },
+    { file: "marcus-garvey-3", title: "Burning Spear – Marcus Garvey" },
     { file: "silly-games-1", title: "Janet Kay – Silly Games" },
     { file: "still-going-strong-1", title: "Glen Washington – Still Going Strong" },
     { file: "brown-skin-1", title: "Richie Spice – Brown Skin" },
@@ -186,6 +195,9 @@ window.BAZEH = {
 
   // Lyric videos (play from YouTube so every view counts on the channel). Newest first.
   lyrics: [
+    { yt: "rC2HFbOjahM", artist: "Burning Spear", song: "Marcus Garvey", tag: "Roots" },
+    { yt: "1wScHZI-tgQ", artist: "Peter Tosh", song: "Equal Rights", tag: "Roots" },
+    { yt: "xG0az1R76Wg", artist: "Dennis Brown", song: "Here I Come", tag: "Roots" },
     { yt: "DeVTdGusM5s", artist: "Janet Kay", song: "Silly Games", tag: "Lovers rock" },
     { yt: "iuS7gTwaDhQ", artist: "Glen Washington", song: "Still Going Strong", tag: "Roots" },
     { yt: "ETmuNTZdmwQ", artist: "Sugar Minott", song: "Good Thing Going", tag: "Lovers rock" },
