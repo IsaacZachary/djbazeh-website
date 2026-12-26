@@ -121,6 +121,15 @@ window.BAZEH = {
 
   // Vertical shorts, hosted in /media.
   reels: [
+    { file: "push-come-to-shove-1", title: "Freddie McGregor – Push Come to Shove" },
+    { file: "love-is-overdue-1", title: "Gregory Isaacs – Love Is Overdue" },
+    { file: "prisoner-1", title: "Lucky Dube – Prisoner" },
+    { file: "push-come-to-shove-2", title: "Freddie McGregor – Push Come to Shove" },
+    { file: "love-is-overdue-2", title: "Gregory Isaacs – Love Is Overdue" },
+    { file: "prisoner-2", title: "Lucky Dube – Prisoner" },
+    { file: "push-come-to-shove-3", title: "Freddie McGregor – Push Come to Shove" },
+    { file: "love-is-overdue-3", title: "Gregory Isaacs – Love Is Overdue" },
+    { file: "prisoner-3", title: "Lucky Dube – Prisoner" },
     { file: "here-i-come-1", title: "Dennis Brown – Here I Come" },
     { file: "equal-rights-1", title: "Peter Tosh – Equal Rights" },
     { file: "marcus-garvey-1", title: "Burning Spear – Marcus Garvey" },
@@ -195,6 +204,9 @@ window.BAZEH = {
 
   // Lyric videos (play from YouTube so every view counts on the channel). Newest first.
   lyrics: [
+    { yt: "AM7zVVgD0cM", artist: "Lucky Dube", song: "Prisoner", tag: "African reggae" },
+    { yt: "6besszmFj5M", artist: "Gregory Isaacs", song: "Love Is Overdue", tag: "Lovers rock" },
+    { yt: "zPoNoy5xSuY", artist: "Freddie McGregor", song: "Push Come to Shove", tag: "Lovers rock" },
     { yt: "rC2HFbOjahM", artist: "Burning Spear", song: "Marcus Garvey", tag: "Roots" },
     { yt: "1wScHZI-tgQ", artist: "Peter Tosh", song: "Equal Rights", tag: "Roots" },
     { yt: "xG0az1R76Wg", artist: "Dennis Brown", song: "Here I Come", tag: "Roots" },
