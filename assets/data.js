@@ -121,6 +121,12 @@ window.BAZEH = {
 
   // Vertical shorts, hosted in /media.
   reels: [
+    { file: "help-me-make-it-through-the-night-1", title: "John Holt – Help Me Make It Through the Night" },
+    { file: "hopelessly-in-love-1", title: "Carroll Thompson – Hopelessly in Love" },
+    { file: "help-me-make-it-through-the-night-2", title: "John Holt – Help Me Make It Through the Night" },
+    { file: "hopelessly-in-love-2", title: "Carroll Thompson – Hopelessly in Love" },
+    { file: "help-me-make-it-through-the-night-3", title: "John Holt – Help Me Make It Through the Night" },
+    { file: "hopelessly-in-love-3", title: "Carroll Thompson – Hopelessly in Love" },
     { file: "push-come-to-shove-1", title: "Freddie McGregor – Push Come to Shove" },
     { file: "love-is-overdue-1", title: "Gregory Isaacs – Love Is Overdue" },
     { file: "prisoner-1", title: "Lucky Dube – Prisoner" },
@@ -204,6 +210,8 @@ window.BAZEH = {
 
   // Lyric videos (play from YouTube so every view counts on the channel). Newest first.
   lyrics: [
+    { yt: "HD2xONbaFZQ", artist: "Carroll Thompson", song: "Hopelessly in Love", tag: "Lovers rock" },
+    { yt: "e1WfUJbwQ2o", artist: "John Holt", song: "Help Me Make It Through the Night", tag: "Lovers rock" },
     { yt: "AM7zVVgD0cM", artist: "Lucky Dube", song: "Prisoner", tag: "African reggae" },
     { yt: "6besszmFj5M", artist: "Gregory Isaacs", song: "Love Is Overdue", tag: "Lovers rock" },
     { yt: "zPoNoy5xSuY", artist: "Freddie McGregor", song: "Push Come to Shove", tag: "Lovers rock" },
