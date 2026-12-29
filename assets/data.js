@@ -121,6 +121,9 @@ window.BAZEH = {
 
   // Vertical shorts, hosted in /media.
   reels: [
+    { file: "shes-royal-1", title: "Tarrus Riley – She's Royal" },
+    { file: "shes-royal-2", title: "Tarrus Riley – She's Royal" },
+    { file: "shes-royal-3", title: "Tarrus Riley – She's Royal" },
     { file: "skanking-sweet-1", title: "Chronixx – Skanking Sweet" },
     { file: "i-spy-1", title: "Lila Iké – I Spy" },
     { file: "who-knows-1", title: "Protoje ft. Chronixx – Who Knows" },
@@ -219,6 +222,7 @@ window.BAZEH = {
 
   // Lyric videos (play from YouTube so every view counts on the channel). Newest first.
   lyrics: [
+    { yt: "EcNK3jirz0g", artist: "Tarrus Riley", song: "She's Royal", tag: "Lovers rock" },
     { yt: "u7PjZpAlFQ8", artist: "Protoje ft. Chronixx", song: "Who Knows", tag: "Modern reggae" },
     { yt: "eIxUFyrzE6U", artist: "Lila Iké", song: "I Spy", tag: "Modern reggae" },
     { yt: "quzTkvUPll8", artist: "Chronixx", song: "Skanking Sweet", tag: "Modern reggae" },
