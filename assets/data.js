@@ -121,6 +121,15 @@ window.BAZEH = {
 
   // Vertical shorts, hosted in /media.
   reels: [
+    { file: "skanking-sweet-1", title: "Chronixx – Skanking Sweet" },
+    { file: "i-spy-1", title: "Lila Iké – I Spy" },
+    { file: "who-knows-1", title: "Protoje ft. Chronixx – Who Knows" },
+    { file: "skanking-sweet-2", title: "Chronixx – Skanking Sweet" },
+    { file: "i-spy-2", title: "Lila Iké – I Spy" },
+    { file: "who-knows-2", title: "Protoje ft. Chronixx – Who Knows" },
+    { file: "skanking-sweet-3", title: "Chronixx – Skanking Sweet" },
+    { file: "i-spy-3", title: "Lila Iké – I Spy" },
+    { file: "who-knows-3", title: "Protoje ft. Chronixx – Who Knows" },
     { file: "help-me-make-it-through-the-night-1", title: "John Holt – Help Me Make It Through the Night" },
     { file: "hopelessly-in-love-1", title: "Carroll Thompson – Hopelessly in Love" },
     { file: "help-me-make-it-through-the-night-2", title: "John Holt – Help Me Make It Through the Night" },
@@ -210,7 +219,10 @@ window.BAZEH = {
 
   // Lyric videos (play from YouTube so every view counts on the channel). Newest first.
   lyrics: [
-    { yt: "HD2xONbaFZQ", artist: "Carroll Thompson", song: "Hopelessly in Love", tag: "Lovers rock" },
+    { yt: "u7PjZpAlFQ8", artist: "Protoje ft. Chronixx", song: "Who Knows", tag: "Modern reggae" },
+    { yt: "eIxUFyrzE6U", artist: "Lila Iké", song: "I Spy", tag: "Modern reggae" },
+    { yt: "quzTkvUPll8", artist: "Chronixx", song: "Skanking Sweet", tag: "Modern reggae" },
+    { yt: "ewmA9qvxHh8", artist: "Carroll Thompson", song: "Hopelessly in Love", tag: "Lovers rock" },
     { yt: "e1WfUJbwQ2o", artist: "John Holt", song: "Help Me Make It Through the Night", tag: "Lovers rock" },
     { yt: "AM7zVVgD0cM", artist: "Lucky Dube", song: "Prisoner", tag: "African reggae" },
     { yt: "6besszmFj5M", artist: "Gregory Isaacs", song: "Love Is Overdue", tag: "Lovers rock" },
